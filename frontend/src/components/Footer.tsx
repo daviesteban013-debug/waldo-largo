@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import SocialIcon from "./SocialIcon";
+import { socialLinks } from "../config/contact";
+import { hasCartilla } from "../config/cartilla";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -15,6 +18,20 @@ export default function Footer() {
             <p className="mt-4 text-sm text-[var(--color-ink-muted)] leading-relaxed max-w-sm">
               Escritor, fotógrafo y creador de contenido. Reflexiones sobre literatura, arte y el despertar de la conciencia.
             </p>
+            <div className="mt-6 flex gap-5">
+              {socialLinks.map(({ network, name, url }) => (
+                <a
+                  key={network}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  className="text-[var(--color-ink-light)] hover:text-[var(--color-accent)] transition-colors"
+                >
+                  <SocialIcon network={network} size={20} />
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Column 2: Navigation */}
@@ -26,6 +43,11 @@ export default function Footer() {
               <Link to="/libros" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-ink)] transition-colors">
                 Libros
               </Link>
+              {hasCartilla && (
+                <Link to="/cartilla" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-ink)] transition-colors">
+                  Cartilla
+                </Link>
+              )}
               <Link to="/sobre-mi" className="text-sm text-[var(--color-ink-light)] hover:text-[var(--color-ink)] transition-colors">
                 Sobre mí
               </Link>

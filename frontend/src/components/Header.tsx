@@ -1,13 +1,15 @@
 import { Link, NavLink } from "react-router-dom";
 import { useState } from "react";
+import { hasCartilla } from "../config/cartilla";
 
 const links = [
   { to: "/", label: "Inicio" },
   { to: "/libros", label: "Libros" },
   { to: "/fotografia", label: "Fotografía" },
+  ...(hasCartilla ? [{ to: "/cartilla", label: "Cartilla" }] : []),
   { to: "/sobre-mi", label: "Sobre mí" },
   { to: "/contacto", label: "Contacto" },
-] as const;
+];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -23,7 +25,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8">
           {links.map(({ to, label }) => (
             <NavLink
               key={to}
@@ -42,7 +44,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden flex flex-col items-center justify-center w-8 h-8 gap-1.5"
+          className="lg:hidden flex flex-col items-center justify-center w-8 h-8 gap-1.5"
           aria-label="Menú"
         >
           <span
@@ -60,8 +62,8 @@ export default function Header() {
 
       {/* Mobile menu */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${
-          menuOpen ? "max-h-64 border-b border-[var(--color-border-light)]" : "max-h-0"
+        className={`lg:hidden overflow-hidden transition-all duration-300 ${
+          menuOpen ? "max-h-96 border-b border-[var(--color-border-light)]" : "max-h-0"
         }`}
       >
         <nav className="flex flex-col px-6 pb-6 pt-2 gap-4">
